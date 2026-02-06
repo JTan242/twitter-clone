@@ -87,4 +87,16 @@ $ docker-compose -f docker-compose.prod.yml up -d --build
 ```
 We access our webpage with the same link:  http://localhost:2425/
 
+## Docker Usage in This Project
+- Docker is used to run the Flask web app and PostgreSQL database in isolated containers for both development and production.
+- `docker-compose.yml` defines a development setup with a `web` service (running `python manage.py run`) and a `postgres` service, plus a bind mount so code changes on the host are available in the container.
+- `docker-compose.prod.yml` defines a production setup with `web` running Gunicorn, `postgres` using a dedicated volume, and `nginx` serving as the reverse proxy and static/media host.
+- Named volumes (`postgres`, `postgres_prod`, `static_volume`, `media_volume`) persist database data and static assets between container restarts.
+
+## How Docker Works (General Overview)
+- A Docker image is a packaged filesystem and runtime built from a `Dockerfile`; a container is a running instance of that image.
+- Containers isolate app processes from the host while sharing the host kernel, so they are lightweight compared to full virtual machines.
+- Docker Compose coordinates multiple containers, creates a shared network, and manages configuration like environment variables and port mappings.
+- Ports like `2425:5000` map container ports to host ports so the app is reachable from your browser.
+- Volumes mount host folders or named storage into containers to persist data beyond the container lifecycle.
 
